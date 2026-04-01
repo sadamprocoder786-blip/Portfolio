@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sadam Hussain - Problem Solver Developer | High-performance websites, intelligent automations &amp; AI-powered solutions that solve real business problems.">
+    <title>Sadam Hussain | Problem Solver Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&amp;family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <style>
+        :root { --yellow: #f0c45a; }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        body {
+            background: transparent;
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        /* Global Background Slider (same as hero but now for ENTIRE site) */
+        .global-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -3;
+        }
+        
+        .global-bg.active {
+            opacity: 1;
+        }
+        
+        /* Dark Overlay - makes text 100% visible on any background image */
+        #dark-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 15, 0.82);
+            z-index: -2;
+            pointer-events: none;
+        }
+        
+        /* Particles stay on top of background but below content */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* Navigation */
+        nav {
+            background: rgba(10, 10, 15, 0.92);
+            backdrop-filter: blur(16px);
+        }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        /* 3D Buttons */
+        .btn3d {
+            padding: 16px 36px;
+            border-radius: 14px;
+            font-weight: 700;
+            transform: translateY(0);
+            box-shadow: 0 10px 0 rgba(0,0,0,0.35);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn3d:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 0 rgba(0,0,0,0.35);
+        }
+        
+        .btn3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 rgba(0,0,0,0.35);
+        }
+        
+        /* Cards */
+        .card {
+            background: rgba(17, 17, 19, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 28px;
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(22, 22, 26, 0.95);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.4);
+        }
+        
+        /* Text visibility enhancement */
+        h1, h2, h3, p, a {
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+        }
+        
+        /* Sections - NO solid background anymore (they use global slider) */
+        section {
+            padding: 100px 20px;
+            position: relative;
+        }
+        
+        /* Mobile menu */
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #f0c45a;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- GLOBAL BACKGROUND SLIDER (now on every section) -->
+    <div id="slider1" class="global-bg"></div>
+    <div id="slider2" class="global-bg"></div>
+    
+    <!-- Dark Overlay for perfect text visibility -->
+    <div id="dark-overlay"></div>
+    
+    <!-- Particles -->
+    <div id="particles-js"></div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 w-full z-50 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
+            <h1 class="text-3xl font-bold tracking-tighter text-yellow-400">SH</h1>
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a href="#home" class="nav-link text-white hover:text-yellow-400">Home</a>
+                <a href="#skills" class="nav-link text-white hover:text-yellow-400">Skills</a>
+                <a href="#projects" class="nav-link text-white hover:text-yellow-400">Projects</a>
+                <a href="#about" class="nav-link text-white hover:text-yellow-400">About</a>
+                <a href="#contact" class="nav-link text-white hover:text-yellow-400">Contact</a>
+            </div>
+            <button id="menu-btn" class="md:hidden text-3xl text-white focus:outline-none">☰</button>
+        </div>
+        <div id="mobile-menu" class="hidden bg-[#0a0a0f] border-t border-white/10">
+            <div class="flex flex-col px-6 py-8 space-y-6 text-center text-lg font-medium">
+                <a href="#home" onclick="toggleMobileMenu()" class="text-white hover:text-yellow-400">Home</a>
+                <a href="#skills" onclick="toggleMobileMenu()" class="text-white hover:text-yellow-400">Skills</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="text-white hover:text-yellow-400">Projects</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="text-white hover:text-yellow-400">About</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="text-white hover:text-yellow-400">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="max-w-3xl mx-auto px-6 relative z-10">
+            <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6" style="font-family: 'Syne', sans-serif;">
+                I Solve Business Problems<br>Using Smart Websites &amp; Automation
+            </h1>
+            <p class="text-xl text-gray-200 mb-10 max-w-xl mx-auto">
+                Instead of just building websites, I create high-performance digital systems 
+                that attract clients, eliminate repetitive work, and grow your business.
+            </p>
+            <a href="#contact" class="btn3d bg-yellow-400 text-black inline-flex items-center justify-center mx-auto text-lg">
+                Solve My Problem
+            </a>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center text-xs tracking-widest text-gray-300">
+            <div class="animate-bounce">↓</div> SCROLL
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold">My Skills</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="card">
+                    <h3 class="text-3xl font-semibold mb-6 text-yellow-400">Website Development</h3>
+                    <p class="text-gray-200 text-lg leading-relaxed">I build blazing-fast, conversion-focused websites that look stunning and actually deliver results.</p>
+                    <div class="flex flex-wrap gap-3 mt-8">
+                        <span class="px-5 py-2 bg-white/10 text-sm font-medium rounded-2xl">WordPress</span>
+                        <span class="px-5 py-2 bg-white/10 text-sm font-medium rounded-2xl">HTML • CSS • JS</span>
+                        <span class="px-5 py-2 bg-white/10 text-sm font-medium rounded-2xl">ChatGPT Integration</span>
+                        <span class="px-5 py-2 bg-white/10 text-sm font-medium rounded-2xl">Tailwind + Modern Frameworks</span>
+                        <span class="px-5 py-2 bg-white/10 text-sm font-medium rounded-2xl">Webflow / Framer</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-3xl font-semibold mb-6 text-green-400">Automation Systems</h3>
+                    <p class="text-gray-200 text-lg leading-relaxed">I eliminate repetitive work with intelligent automations that save businesses dozens of hours every week.</p>
+                    <div class="flex flex-wrap gap-3 mt-8">
+                        <span class="px-5 py-2 bg-white/10 text-sm font-medium rounded-2xl">n8n</span>
+                        <span class="px-5 py-2 bg-white/10 text-sm font-medium rounded-2xl">AI Agents</span>
+                        <span class="px-5 py-2 bg-white/10 text-sm font-medium rounded-2xl">APIs &amp; Zapier</span>
+                        <span class="px-5 py-2 bg-white/10 text-sm font-medium rounded-2xl">Workflow Automation</span>
+                        <span class="px-5 py-2 bg-white/10 text-sm font-medium rounded-2xl">Custom Scripts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold">Real Projects</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card group">
+                    <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d" alt="High-conversion business website" class="rounded-2xl mb-6 w-full aspect-video object-cover">
+                    <h3 class="text-2xl font-semibold mb-2">High-Conversion Business Website</h3>
+                    <p class="text-gray-300">Modern, fast-loading website that increased client leads by 340% in 30 days.</p>
+                </div>
+                <div class="card group">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" alt="Intelligent workflow automation" class="rounded-2xl mb-6 w-full aspect-video object-cover">
+                    <h3 class="text-2xl font-semibold mb-2">Intelligent Workflow Automation</h3>
+                    <p class="text-gray-300">Saved the client 28 hours per week by fully automating their lead-to-sale process.</p>
+                </div>
+                <div class="card group">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="AI-powered modern website" class="rounded-2xl mb-6 w-full aspect-video object-cover">
+                    <h3 class="text-2xl font-semibold mb-2">AI-Powered Modern Website</h3>
+                    <p class="text-gray-300">Responsive website with built-in AI chat, content generator, and smart recommendations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-10">About Me</h2>
+            <div class="prose prose-invert mx-auto text-lg text-gray-200 leading-relaxed max-w-2xl">
+                <p>I am a problem-solving developer who builds digital systems that actually move the needle for businesses.</p>
+                <p class="mt-6">Instead of just “making websites,” I design high-performance websites, intelligent automations, and AI-powered tools that save time, increase revenue, and eliminate manual work.</p>
+                <p class="mt-6 text-yellow-400 font-medium">My mission: Turn your biggest business headaches into automated, scalable solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Let's Solve Your Problem</h2>
+            <p class="text-gray-300 mb-12 max-w-md mx-auto">Fill out the form below and I’ll get back to you within 24 hours.</p>
+            <div class="google-form-container mx-auto" style="max-width:700px;border-radius:20px;overflow:hidden;box-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);">
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScm-TIiEi2wgBnvRVHg97b1SjIrdgH9Wkd7yVunaaywOrnW_g/viewform?embedded=true&amp;rm=minimal" width="100%" height="820" title="Project Inquiry Form"></iframe>
+            </div>
+            <p class="mt-12 text-gray-300">
+                Or email me directly at 
+                <a href="mailto:solver430@gmail.com" class="text-yellow-400 hover:underline font-semibold">solver430@gmail.com</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-8 text-gray-400 border-t border-white/10 text-sm relative z-10">
+        © 2026 Sadam Hussain — Problem Solver Developer
+    </footer>
+
+    <script>
+        /* Particles */
+        function loadParticles() {
+            particlesJS("particles-js", {
+                particles: {
+                    number: { value: 90, density: { enable: true, value_area: 800 } },
+                    color: { value: "#f0c45a" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.6, random: true, anim: { enable: true, speed: 0.8, opacity_min: 0.2 } },
+                    size: { value: 3.5, random: true },
+                    line_linked: { enable: true, distance: 140, color: "#f0c45a", opacity: 0.25, width: 1.2 },
+                    move: { enable: true, speed: 2.5, direction: "none", random: false, straight: false, out_mode: "out" }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" }, resize: true },
+                    modes: { grab: { distance: 160, line_linked: { opacity: 0.6 } }, push: { particles_nb: 4 } }
+                },
+                retina_detect: true
+            });
+        }
+
+        /* Global Background Slider (now visible on every section) */
+        function initSlider() {
+            const images = [
+                "https://images.unsplash.com/photo-1518770660439-4636190af475",
+                "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+                "https://images.unsplash.com/photo-1555066931-4365d14bab8c",
+                "https://images.unsplash.com/photo-1551288049-bebda4e38f71"
+            ];
+            let currentIndex = 0;
+            const slider1 = document.getElementById("slider1");
+            const slider2 = document.getElementById("slider2");
+            
+            slider1.style.backgroundImage = `url(${images[0]})`;
+            slider2.style.backgroundImage = `url(${images[1]})`;
+            slider1.classList.add("active");
+            
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % images.length;
+                const next = images[currentIndex];
+                if (slider1.classList.contains("active")) {
+                    slider2.style.backgroundImage = `url(${next})`;
+                    slider1.classList.remove("active");
+                    slider2.classList.add("active");
+                } else {
+                    slider1.style.backgroundImage = `url(${next})`;
+                    slider2.classList.remove("active");
+                    slider1.classList.add("active");
+                }
+            }, 4800);
+        }
+
+        /* Mobile menu */
+        function toggleMobileMenu() {
+            document.getElementById("mobile-menu").classList.toggle("hidden");
+        }
+
+        /* Initialize everything */
+        document.addEventListener("DOMContentLoaded", () => {
+            loadParticles();
+            initSlider();
+            document.getElementById("menu-btn").addEventListener("click", toggleMobileMenu);
+            console.log("%c✅ Portfolio with global background images & perfect text visibility loaded", "color:#f0c45a; font-weight:bold");
+        });
+    </script>
+</body>
+</html>
